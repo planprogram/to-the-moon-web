@@ -24,14 +24,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html index.js index.audio*.js index*.png _site/
-          node <<'NODE'
-          const fs = require('node:fs');
-          const zlib = require('node:zlib');
-          for (const file of ['index.wasm', 'index.pck']) {
-            const compressed = fs.readFileSync(file);
-            fs.writeFileSync(`_site/${file}`, zlib.brotliDecompressSync(compressed));
-          }
-          NODE
+          cp index.wasm index.pck _site/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
